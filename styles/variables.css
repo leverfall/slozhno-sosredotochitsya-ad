@@ -17,5 +17,7 @@
 }
 
 @media (width >= 768px) {
-  :root { --inset: 20px; }
+  :root {
+    --inset: 20px;
+  }
 }

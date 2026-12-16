@@ -1,19 +1,20 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page. На его основе работает скрипт. */
-}
-.page {
   min-inline-size: 320px;
   color: var(--text);
   font: 18px/1.3 'IBM Plex Mono', monospace;
-  background: var(--background) var(--cover) center / cover no-repeat fixed;
+  background-color: var(--background);
+  background-image: var(--cover);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 .header, .footer {
   display: grid;
   min-block-size: 668px;
-  block-size: 100vh;
   block-size: 100svh;
   padding: var(--inset);
 }
@@ -23,7 +24,9 @@
   align-items: center;
 }
 
-.decorated-zone { position: relative; }
+.decorated-zone {
+  position: relative;
+}
 
 .decorated-zone::before, .decorated-zone::after {
   content: '';
@@ -64,8 +67,13 @@
   box-shadow: 0 0 4px 2px currentColor;
 }
 
-.header__theme-menu { justify-self: end; }
-.header__theme-menu-list { display: grid; gap: 10px; }
+.header__theme-menu {
+  justify-self: end;
+}
+.header__theme-menu-list {
+  display: grid;
+  gap: 10px;
+}
 .header__theme-menu-button {
   border: 1px solid transparent;
   padding: 0 12px;
@@ -77,10 +85,19 @@
   cursor: pointer;
 }
 
-.header__theme-menu-button:hover { border-color: var(--hover); }
-.header__theme-menu-button:focus { outline: none; }
-.header__theme-menu-button:focus-visible { border-block-end-color: currentColor; }
-.header__theme-menu-button_active { border-color: currentColor; pointer-events: none; }
+.header__theme-menu-button:hover {
+  border-color: var(--hover);
+}
+.header__theme-menu-button:focus {
+  outline: none;
+}
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
 
 .page-title {
   color: var(--headline);
@@ -89,8 +106,13 @@
   text-shadow: 4px 4px 0 var(--shadow);
 }
 
-.title-decor { color: var(--decor-text); background: var(--accent); }
-.header__description { font-weight: bold; }
+.title-decor {
+  color: var(--decor-text);
+  background: var(--accent);
+}
+.header__description {
+  font-weight: bold;
+}
 
 .content {
   display: grid;
@@ -98,12 +120,44 @@
   padding: 40px var(--inset);
 }
 
-.section, .section__cards, .gallery, .gallery__grid { display: grid; gap: 20px; }
-.section__title { color: var(--marker); }
-.section__title, .title-decor { font-size: 18px; }
-.card { display: grid; gap: 10px; }
-.card__subtitle { font-weight: normal; }
-.gallery, .gallery__grid { gap: var(--inset); }
+.section, .section__cards, .gallery, .gallery__grid {
+  display: grid;
+  gap: 20px;
+}
+.section__title {
+  color: var(--marker);
+}
+.section__title, .title-decor {
+  font-size: 18px;
+}
+.card {
+  display: grid;
+  gap: 10px;
+}
+.card__subtitle {
+  font-weight: normal;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent);
+}
+
+.content__link:hover {
+  text-decoration: underline;
+}
+
+.content__link:focus {
+  outline: none;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.gallery, .gallery__grid {
+  gap: var(--inset);
+}
 
 .gallery__grid img {
   display: block;
@@ -112,26 +166,76 @@
   object-fit: cover;
 }
 
-.footer { place-items: center; }
-.footer__title { text-shadow: 2px 2px 0 var(--shadow); }
+.footer {
+  place-items: center;
+}
+.footer__title {
+  text-shadow: 2px 2px 0 var(--shadow);
+}
 
 @media (width >= 768px) {
-  .header, .footer { min-block-size: 768px; }
-  .page-title { font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem); }
-  .header__title { margin-inline-start: calc(-1 * var(--inset)); }
-  .header__description { inline-size: 50%; justify-self: end; }
-  .content { gap: 80px; padding-block: 60px; }
-  .section_side { grid-template-columns: 1fr 2fr; }
-  .section_factors .section__title { max-inline-size: calc((100% - 40px) / 3); }
-  .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gallery__sunset { grid-column: span 2; }
-  .gallery__ice-cream, .gallery__tape { grid-row: span 2; }
-  .gallery__street { grid-column: span 2; }
+  .header, .footer {
+    min-block-size: 768px;
+  }
+  .page-title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+  .header__title {
+    margin-inline-start: calc(-1 * var(--inset));
+  }
+  .header__description {
+    inline-size: 50%;
+    justify-self: end;
+  }
+  .content {
+    gap: 80px;
+    padding-block: 60px;
+  }
+  .section_side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.0625fr);
+  }
+  .section_factors .section__title {
+    max-inline-size: calc((100% - 40px) / 3);
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'sunset sunset ice'
+      'tape books ice'
+      'tape street street';
+  }
+  .gallery__sunset {
+    grid-area: sunset;
+  }
+  .gallery__ice-cream {
+    grid-area: ice;
+  }
+  .gallery__tape {
+    grid-area: tape;
+  }
+  .gallery__books {
+    grid-area: books;
+  }
+  .gallery__street {
+    grid-area: street;
+  }
 }
 
 @media (width >= 1024px) {
-  .header__theme-menu { align-self: start; justify-self: center; }
-  .header__theme-menu-list { grid-auto-flow: column; }
-  .section_factors .section__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .card { align-content: start; }
+  .section_side {
+    grid-template-columns: minmax(0, 315fr) minmax(0, 649fr);
+  }
+  .header__theme-menu {
+    align-self: start;
+    justify-self: center;
+  }
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+  }
+  .section_factors .section__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .card {
+    align-content: start;
+  }
 }
