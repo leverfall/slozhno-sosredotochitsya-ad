@@ -2,3 +2,20 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+:root {
+  --inset: 10px;
+  --background: #000028;
+  --cover: url('../images/cover-image-dark.png');
+  --text: #f1b2ce;
+  --marker: #ff0070;
+  --accent: #ff0070;
+  --shadow: #ff0070;
+  --headline: #db00ff;
+  --decor-text: #000028;
+  --hover: rgb(255 0 112 / 0.4);
+  --rec: flex;
+}
+
+@media (width >= 768px) {
+  :root { --inset: 20px; }
+}

@@ -1,5 +1,137 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  /* сохраните в разметке и стилях класс page. На его основе работает скрипт. */
+}
+.page {
+  min-inline-size: 320px;
+  color: var(--text);
+  font: 18px/1.3 'IBM Plex Mono', monospace;
+  background: var(--background) var(--cover) center / cover no-repeat fixed;
+}
+
+.header, .footer {
+  display: grid;
+  min-block-size: 668px;
+  block-size: 100vh;
+  block-size: 100svh;
+  padding: var(--inset);
+}
+
+.header {
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.decorated-zone { position: relative; }
+
+.decorated-zone::before, .decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  color: var(--marker);
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset: var(--inset) var(--inset) auto auto;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+}
+
+.decorated-zone::after {
+  inset: auto auto var(--inset) var(--inset);
+  border-block-end: 1px solid;
+  border-inline-start: 1px solid;
+}
+
+.header__rec {
+  display: var(--rec);
+  position: absolute;
+  inset: var(--inset) calc(var(--inset) + 9px) auto auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--marker);
+}
+
+.header__rec::after {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px 2px currentColor;
+}
+
+.header__theme-menu { justify-self: end; }
+.header__theme-menu-list { display: grid; gap: 10px; }
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  padding: 0 12px;
+  color: var(--marker);
+  font: inherit;
+  line-height: 1.3;
+  text-transform: lowercase;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__theme-menu-button:hover { border-color: var(--hover); }
+.header__theme-menu-button:focus { outline: none; }
+.header__theme-menu-button:focus-visible { border-block-end-color: currentColor; }
+.header__theme-menu-button_active { border-color: currentColor; pointer-events: none; }
+
+.page-title {
+  color: var(--headline);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.825;
+  text-shadow: 4px 4px 0 var(--shadow);
+}
+
+.title-decor { color: var(--decor-text); background: var(--accent); }
+.header__description { font-weight: bold; }
+
+.content {
+  display: grid;
+  gap: 50px;
+  padding: 40px var(--inset);
+}
+
+.section, .section__cards, .gallery, .gallery__grid { display: grid; gap: 20px; }
+.section__title { color: var(--marker); }
+.section__title, .title-decor { font-size: 18px; }
+.card { display: grid; gap: 10px; }
+.card__subtitle { font-weight: normal; }
+.gallery, .gallery__grid { gap: var(--inset); }
+
+.gallery__grid img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.footer { place-items: center; }
+.footer__title { text-shadow: 2px 2px 0 var(--shadow); }
+
+@media (width >= 768px) {
+  .header, .footer { min-block-size: 768px; }
+  .page-title { font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem); }
+  .header__title { margin-inline-start: calc(-1 * var(--inset)); }
+  .header__description { inline-size: 50%; justify-self: end; }
+  .content { gap: 80px; padding-block: 60px; }
+  .section_side { grid-template-columns: 1fr 2fr; }
+  .section_factors .section__title { max-inline-size: calc((100% - 40px) / 3); }
+  .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery__sunset { grid-column: span 2; }
+  .gallery__ice-cream, .gallery__tape { grid-row: span 2; }
+  .gallery__street { grid-column: span 2; }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu { align-self: start; justify-self: center; }
+  .header__theme-menu-list { grid-auto-flow: column; }
+  .section_factors .section__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { align-content: start; }
 }
