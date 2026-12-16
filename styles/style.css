@@ -192,7 +192,7 @@
     padding-block: 60px;
   }
   .section_side {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.0625fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
   .section_factors .section__title {
     max-inline-size: calc((100% - 40px) / 3);
